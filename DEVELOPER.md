@@ -1,4 +1,3 @@
- تنظيم الملفات
 
 ### `nabd_bot` (المحرك)
 
@@ -20,22 +19,4 @@ nabd_bot/
 │   ├── nabd_views.xml         # القوائم: Messages / Flows / Bots / Configuration
 │   └── res_config_settings_views.xml
 └── static/description/icon.png
-```
-
-### الوحدات الفرعية (النمط واحد)
-
-```
-nabd_<feature>_bot/
-├── __manifest__.py            # depends: ['nabd_bot', '<الوحدة الأصلية>']
-├── models/
-│   ├── nabd_bot.py            # _inherit = 'nabd.bot'  ← هنا يُكتب _nabd_run_<code>
-│   ├── <model>.py             # توسعة الموديل الأصلي (أزراره ووظائفه)
-│   ├── <log>.py               # موديل سجل خاص بالبوت (اختياري)
-│   └── res_config_settings.py # إعدادات الوحدة
-├── data/nabd_<feature>_data.xml   # record في nabd.bot + قوالب البريد (noupdate="1")
-├── views/
-│   ├── nabd_<feature>_templates.xml   # قوالب QWeb لنص الرسالة
-│   ├── nabd_<feature>_views.xml       # القوائم والسجلات
-│   └── res_config_settings_views.xml  # قسم الإعدادات (block داخل app="nabd_bot")
-└── security/ir.model.access.csv       # فقط إن أضفت موديلاً جديداً
 ```
