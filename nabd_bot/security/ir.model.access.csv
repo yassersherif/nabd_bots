@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nabd_message_user,nabd.message user,model_nabd_message,base.group_user,1,0,0,0
+access_nabd_message_manager,nabd.message manager,model_nabd_message,group_nabd_manager,1,1,1,1
+access_nabd_message_action_user,nabd.message.action user,model_nabd_message_action,base.group_user,1,0,0,0
+access_nabd_message_action_manager,nabd.message.action manager,model_nabd_message_action,group_nabd_manager,1,1,1,1
+access_nabd_flow_user,nabd.flow user,model_nabd_flow,base.group_user,1,0,0,0
+access_nabd_flow_manager,nabd.flow manager,model_nabd_flow,group_nabd_manager,1,1,1,1
+access_nabd_bot_manager,nabd.bot manager,model_nabd_bot,group_nabd_manager,1,1,1,1
+access_nabd_bot_user,nabd.bot user,model_nabd_bot,base.group_user,1,0,0,0

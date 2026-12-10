@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.nabd.lead</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="nabd_bot.res_config_settings_view_form"/>
+        <field name="priority" eval="22"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='nabd_bots']" position="inside">
+                <block title="Lead follow-up">
+                    <setting help="Nudge the salesperson when an opportunity goes quiet" id="nabd_lead_enabled_setting">
+                        <field name="nabd_lead_enabled"/>
+                    </setting>
+                    <setting help="How quiet a lead must be before the bot reports it" id="nabd_lead_rules_setting">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="nabd_lead_days" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_lead_days" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_lead_snooze_days" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_lead_snooze_days" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_lead_limit" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_lead_limit" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Run the bot immediately" id="nabd_lead_run_setting">
+                        <button name="action_nabd_run_lead_now" type="object" string="Run the bot now"
+                                class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="bot_invoice" model="nabd.bot">
+            <field name="name">Invoice collections</field>
+            <field name="code">invoice</field>
+            <field name="sequence">10</field>
+            <field name="schedule_type">daily</field>
+            <field name="daily_hour">9.0</field>
+            <field name="description">Posts the overdue customer invoices to the accountants every day, with a reminder and an escalation button on every line.</field>
+        </record>
+
+        <record id="mail_template_payment_reminder" model="mail.template">
+            <field name="name">Nabd: payment reminder</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="subject">{{ object.company_id.name }} - payment reminder for invoice {{ object.name }}</field>
+            <field name="email_from">{{ (object.invoice_user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to" eval="False"/>
+            <field name="use_default_to" eval="True"/>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+<div style="margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1f2933;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Customer</t>,</p>
+    <p>
+        Our records show that invoice
+        <b t-out="object.name or ''">INV/2026/0001</b>
+        dated <t t-out="object.invoice_date and object.invoice_date.strftime('%d %b %Y') or ''">01 Jan 2026</t>
+        is still open: the amount of
+        <b t-out="'{:,.2f} {}'.format(object.amount_residual, object.currency_id.name)">0.00</b>
+        was due on
+        <t t-out="object.invoice_date_due and object.invoice_date_due.strftime('%d %b %Y') or ''">01 Jan 2026</t>.
+    </p>
+    <p>Could you please arrange the payment, or let us know if something is missing on our side?</p>
+    <p>Thank you,<br/><t t-out="object.company_id.name or ''">Company</t></p>
+    <p style="font-size:11px;color:#7b8794;">
+        Sent automatically by the Nabd invoice bot on behalf of
+        <t t-out="object.invoice_user_id.name or object.company_id.name or ''">the accounting team</t>.
+    </p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

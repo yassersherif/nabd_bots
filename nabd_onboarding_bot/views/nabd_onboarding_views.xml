@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_nabd_onboarding_plan_list" model="ir.ui.view">
+        <field name="name">nabd.onboarding.plan.list</field>
+        <field name="model">nabd.onboarding.plan</field>
+        <field name="arch" type="xml">
+            <list string="Onboarding plans">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="line_count" string="Steps"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_nabd_onboarding_plan_form" model="ir.ui.view">
+        <field name="name">nabd.onboarding.plan.form</field>
+        <field name="model">nabd.onboarding.plan</field>
+        <field name="arch" type="xml">
+            <form string="Onboarding plan">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="First week"/></h1>
+                    </div>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="description" placeholder="What this plan is for"/>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="day"/>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="requires_confirmation"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_nabd_onboarding_plan" model="ir.actions.act_window">
+        <field name="name">Onboarding plans</field>
+        <field name="res_model">nabd.onboarding.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_nabd_onboarding_list" model="ir.ui.view">
+        <field name="name">nabd.onboarding.list</field>
+        <field name="model">nabd.onboarding</field>
+        <field name="arch" type="xml">
+            <list string="Onboardings" decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="plan_id"/>
+                <field name="start_date"/>
+                <field name="progress" widget="progressbar"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_nabd_onboarding_form" model="ir.ui.view">
+        <field name="name">nabd.onboarding.form</field>
+        <field name="model">nabd.onboarding</field>
+        <field name="arch" type="xml">
+            <form string="Onboarding">
+                <header>
+                    <button name="action_restart" type="object" string="Restart" invisible="state == 'running'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" widget="many2one_avatar_employee"/>
+                            <field name="user_id"/>
+                            <field name="plan_id"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="done_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="step_ids">
+                        <list>
+                            <field name="scheduled_at"/>
+                            <field name="day"/>
+                            <field name="name"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'confirmed'"
+                                   decoration-info="state == 'sent'"/>
+                            <field name="sent_at"/>
+                            <field name="confirmed_at"/>
+                            <field name="reminder_count"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_nabd_onboarding" model="ir.actions.act_window">
+        <field name="name">Onboardings</field>
+        <field name="res_model">nabd.onboarding</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No onboarding yet</p>
+            <p>An onboarding starts automatically when an employee is created,
+               if a default plan is set in the settings.</p>
+        </field>
+    </record>
+    <record id="view_nabd_onboarding_step_list" model="ir.ui.view">
+        <field name="name">nabd.onboarding.step.list</field>
+        <field name="model">nabd.onboarding.step</field>
+        <field name="arch" type="xml">
+            <list string="Onboarding steps" create="false">
+                <field name="scheduled_at"/>
+                <field name="employee_id"/>
+                <field name="day"/>
+                <field name="name"/>
+                <field name="state" widget="badge"/>
+                <field name="reminder_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_nabd_onboarding_step" model="ir.actions.act_window">
+        <field name="name">Onboarding steps</field>
+        <field name="res_model">nabd.onboarding.step</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_nabd_onboarding" name="Onboardings" parent="nabd_bot.menu_nabd_root"
+              action="action_nabd_onboarding" sequence="60"/>
+    <menuitem id="menu_nabd_onboarding_plan" name="Onboarding plans" parent="nabd_bot.menu_nabd_config"
+              action="action_nabd_onboarding_plan" sequence="20"/>
+    <record id="view_employee_form_nabd_onboarding" model="ir.ui.view">
+        <field name="name">hr.employee.form.nabd.onboarding</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Onboarding" name="nabd_onboarding">
+                    <field name="nabd_onboarding_ids">
+                        <list>
+                            <field name="plan_id"/>
+                            <field name="start_date"/>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

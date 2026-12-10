@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================= nabd.message ================= -->
+    <record id="view_nabd_message_list" model="ir.ui.view">
+        <field name="name">nabd.message.list</field>
+        <field name="model">nabd.message</field>
+        <field name="arch" type="xml">
+            <list string="Messages" decoration-danger="state == 'failed'" decoration-muted="state == 'cancelled'">
+                <field name="scheduled_at" widget="date"/>
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="bot_code"/>
+                <field name="record_name" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-info="state == 'queued'"/>
+                <field name="pending_action_count" string="Pending actions"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nabd_message_form" model="ir.ui.view">
+        <field name="name">nabd.message.form</field>
+        <field name="model">nabd.message</field>
+        <field name="arch" type="xml">
+            <form string="Message">
+                <header>
+                    <button name="action_nabd_send_now" type="object" string="Send now" class="btn-primary"
+                            invisible="state not in ('draft', 'queued')"/>
+                    <button name="action_nabd_cancel" type="object" string="Cancel"
+                            invisible="state in ('sent', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,queued,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Subject"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="bot_code"/>
+                            <field name="priority"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_at"/>
+                            <field name="sent_at"/>
+                            <field name="record_name" invisible="not res_model"/>
+                            <field name="flow_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="res_model" invisible="1"/>
+                            <field name="res_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="body" widget="html" readonly="1"/>
+                    <field name="action_ids" readonly="1">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="label"/>
+                            <field name="kind"/>
+                            <field name="callback_method"/>
+                            <field name="record_name"/>
+                            <field name="state" widget="badge"/>
+                            <field name="executed_at"/>
+                            <field name="executed_by_id"/>
+                            <field name="result_note"/>
+                            <field name="token" groups="base.group_no_one"/>
+                            <field name="payload" groups="base.group_no_one"/>
+                        </list>
+                    </field>
+                    <group string="Error" invisible="not error">
+                        <field name="error" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_nabd_message_search" model="ir.ui.view">
+        <field name="name">nabd.message.search</field>
+        <field name="model">nabd.message</field>
+        <field name="arch" type="xml">
+            <search string="Messages">
+                <field name="name"/>
+                <field name="bot_code"/>
+                <field name="user_id"/>
+                <filter name="filter_queued" string="Queued" domain="[('state', '=', 'queued')]"/>
+                <filter name="filter_sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <filter name="filter_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="filter_today" string="Today"
+                        domain="[('scheduled_at', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <group>
+                    <filter name="group_bot" string="Bot" context="{'group_by': 'bot_code'}"/>
+                    <filter name="group_user" string="Recipient" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nabd_message" model="ir.actions.act_window">
+        <field name="name">Messages</field>
+        <field name="res_model">nabd.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_nabd_message_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bot message yet</p>
+            <p>Messages queued by the bots appear here with their delivery status and their action buttons.</p>
+        </field>
+    </record>
+
+    <!-- ================= nabd.flow ================= -->
+    <record id="view_nabd_flow_list" model="ir.ui.view">
+        <field name="name">nabd.flow.list</field>
+        <field name="model">nabd.flow</field>
+        <field name="arch" type="xml">
+            <list string="Flows">
+                <field name="name"/>
+                <field name="flow_type"/>
+                <field name="state"/>
+                <field name="step"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="next_step_at"/>
+                <field name="last_step_at"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nabd_flow_form" model="ir.ui.view">
+        <field name="name">nabd.flow.form</field>
+        <field name="model">nabd.flow</field>
+        <field name="arch" type="xml">
+            <form string="Flow">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="flow_type"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="step"/>
+                            <field name="next_step_at"/>
+                            <field name="last_step_at"/>
+                            <field name="record_name"/>
+                            <field name="res_model" invisible="1"/>
+                            <field name="res_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="data" widget="json"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nabd_flow" model="ir.actions.act_window">
+        <field name="name">Flows</field>
+        <field name="res_model">nabd.flow</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================= nabd.bot ================= -->
+    <record id="view_nabd_bot_list" model="ir.ui.view">
+        <field name="name">nabd.bot.list</field>
+        <field name="model">nabd.bot</field>
+        <field name="arch" type="xml">
+            <list string="Bots" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="schedule_type"/>
+                <field name="interval_minutes" invisible="schedule_type != 'interval'"/>
+                <field name="daily_hour" widget="float_time" invisible="schedule_type != 'daily'"/>
+                <field name="last_run_at"/>
+                <field name="run_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nabd_bot_form" model="ir.ui.view">
+        <field name="name">nabd.bot.form</field>
+        <field name="model">nabd.bot</field>
+        <field name="arch" type="xml">
+            <form string="Bot">
+                <header>
+                    <button name="action_run_now" type="object" string="Run now" class="btn-primary"/>
+                    <button name="action_nabd_reset_schedule" type="object" string="Reset schedule"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="schedule_type"/>
+                            <field name="interval_minutes" invisible="schedule_type != 'interval'"/>
+                            <field name="daily_hour" widget="float_time" invisible="schedule_type != 'daily'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Last run">
+                        <group>
+                            <field name="last_run_at"/>
+                            <field name="last_run_date"/>
+                            <field name="run_count"/>
+                        </group>
+                        <group>
+                            <field name="last_run_note"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What this bot does"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_nabd_bot" model="ir.actions.act_window">
+        <field name="name">Bots</field>
+        <field name="res_model">nabd.bot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================= Menus ================= -->
+    <record id="action_nabd_settings" model="ir.actions.act_url">
+        <field name="name">Settings</field>
+        <field name="url">/odoo/settings</field>
+        <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_nabd_root" name="Nabd Bots" sequence="85" groups="group_nabd_manager"/>
+    <menuitem id="menu_nabd_messages" name="Messages" parent="menu_nabd_root" action="action_nabd_message" sequence="10"/>
+    <menuitem id="menu_nabd_flows" name="Flows" parent="menu_nabd_root" action="action_nabd_flow" sequence="20"/>
+    <menuitem id="menu_nabd_bots" name="Bots" parent="menu_nabd_root" action="action_nabd_bot" sequence="30"/>
+    <menuitem id="menu_nabd_config" name="Configuration" parent="menu_nabd_root" sequence="90"/>
+    <menuitem id="menu_nabd_settings" name="Settings" parent="menu_nabd_config" action="action_nabd_settings" sequence="10"/>
+
+</odoo>

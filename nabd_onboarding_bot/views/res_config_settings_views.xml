@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.nabd.onboarding</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="nabd_bot.res_config_settings_view_form"/>
+        <field name="priority" eval="24"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='nabd_bots']" position="inside">
+                <block title="Onboarding">
+                    <setting help="Deliver the onboarding steps in Discuss" id="nabd_onboarding_enabled_setting">
+                        <field name="nabd_onboarding_enabled"/>
+                    </setting>
+                    <setting help="Which plan to start, for whom, and when" id="nabd_onboarding_rules_setting">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="nabd_onboarding_default_plan_id" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_onboarding_default_plan_id" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_onboarding_hr_user_id" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_onboarding_hr_user_id" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_onboarding_hour" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_onboarding_hour" class="oe_inline" widget="float_time"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_onboarding_reminder_hours" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_onboarding_reminder_hours" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_onboarding_max_reminders" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_onboarding_max_reminders" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Run the bot immediately" id="nabd_onboarding_run_setting">
+                        <button name="action_nabd_run_onboarding_now" type="object" string="Run the bot now"
+                                class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

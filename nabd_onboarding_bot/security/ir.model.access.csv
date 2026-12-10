@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nabd_onboarding_plan_user,nabd.onboarding.plan user,model_nabd_onboarding_plan,base.group_user,1,0,0,0
+access_nabd_onboarding_plan_hr,nabd.onboarding.plan hr,model_nabd_onboarding_plan,hr.group_hr_user,1,1,1,1
+access_nabd_onboarding_plan_line_user,nabd.onboarding.plan.line user,model_nabd_onboarding_plan_line,base.group_user,1,0,0,0
+access_nabd_onboarding_plan_line_hr,nabd.onboarding.plan.line hr,model_nabd_onboarding_plan_line,hr.group_hr_user,1,1,1,1
+access_nabd_onboarding_user,nabd.onboarding user,model_nabd_onboarding,base.group_user,1,0,0,0
+access_nabd_onboarding_hr,nabd.onboarding hr,model_nabd_onboarding,hr.group_hr_user,1,1,1,1
+access_nabd_onboarding_step_user,nabd.onboarding.step user,model_nabd_onboarding_step,base.group_user,1,0,0,0
+access_nabd_onboarding_step_hr,nabd.onboarding.step hr,model_nabd_onboarding_step,hr.group_hr_user,1,1,1,1

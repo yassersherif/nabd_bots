@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nabd_approval_request_user,nabd.approval.request user,model_nabd_approval_request,base.group_user,1,1,1,0
+access_nabd_approval_request_manager,nabd.approval.request manager,model_nabd_approval_request,nabd_bot.group_nabd_manager,1,1,1,1
+access_nabd_approval_wizard_user,nabd.approval.wizard user,model_nabd_approval_wizard,base.group_user,1,1,1,1

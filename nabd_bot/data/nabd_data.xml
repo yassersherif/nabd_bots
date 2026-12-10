@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="partner_nabd_bot" model="res.partner">
+            <field name="name">Nabd Bot</field>
+            <field name="company_type">person</field>
+            <field name="comment">Automated assistant that posts Nabd messages in Discuss.</field>
+        </record>
+
+        <record id="ir_cron_nabd_deliver" model="ir.cron">
+            <field name="name">Nabd: deliver queued Discuss messages</field>
+            <field name="model_id" ref="model_nabd_message"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_deliver_queue()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(minutes=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="priority">5</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_nabd_tick" model="ir.cron">
+            <field name="name">Nabd: run the bots that are due</field>
+            <field name="model_id" ref="model_nabd_bot"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_tick()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(minutes=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="priority">6</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

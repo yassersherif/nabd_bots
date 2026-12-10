@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nabd_invoice_log_user,nabd.invoice.log user,model_nabd_invoice_log,base.group_user,1,0,1,0
+access_nabd_invoice_log_accountant,nabd.invoice.log accountant,model_nabd_invoice_log,account.group_account_invoice,1,1,1,0
+access_nabd_invoice_log_manager,nabd.invoice.log manager,model_nabd_invoice_log,nabd_bot.group_nabd_manager,1,1,1,1

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.nabd</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="20"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Nabd Bots" name="nabd_bots" groups="nabd_bot.group_nabd_manager">
+                    <block title="Engine">
+                        <setting help="Global switch for every bot" id="nabd_enabled_setting">
+                            <field name="nabd_enabled"/>
+                            <div class="text-muted" invisible="nabd_enabled">
+                                Bots are paused: nothing runs and no queued message is delivered.
+                            </div>
+                        </setting>
+                        <setting help="Write the messages in the log instead of posting them in Discuss"
+                                 id="nabd_dry_run_setting">
+                            <field name="nabd_dry_run"/>
+                        </setting>
+                        <setting help="Signature used for every bot message" id="nabd_bot_partner_setting">
+                            <field name="nabd_bot_partner_id"/>
+                        </setting>
+                    </block>
+                    <block title="Delivery">
+                        <setting help="Nothing is delivered during the quiet hours, it waits for the morning"
+                                 id="nabd_quiet_hours_setting">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="nabd_quiet_hours_from" class="col-lg-3 o_light_label"/>
+                                    <field name="nabd_quiet_hours_from" class="oe_inline"/>
+                                </div>
+                                <div class="row">
+                                    <label for="nabd_quiet_hours_to" class="col-lg-3 o_light_label"/>
+                                    <field name="nabd_quiet_hours_to" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting help="Maximum number of messages posted by one cron run" id="nabd_batch_setting">
+                            <field name="nabd_batch_size"/>
+                        </setting>
+                        <setting id="nabd_open_bots_setting" string="Bots and schedules">
+                            <button name="action_nabd_open_bots" type="object" string="Open the bots"
+                                    class="btn-link" icon="oi-arrow-right"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

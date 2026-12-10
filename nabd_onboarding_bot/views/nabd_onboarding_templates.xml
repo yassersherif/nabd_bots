@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="step_body" name="Nabd onboarding step">
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1f2933;">
+            <p>Hello <b t-out="employee.name"/>,</p>
+            <p t-if="not reminder">
+                Here is your task for <b>day <t t-out="step.day"/></b> of your onboarding.
+            </p>
+            <p t-if="reminder" style="color:#b7791f;">
+                <b>Reminder:</b> this task is still waiting for your confirmation.
+            </p>
+            <div style="background:#f8fafc;border-left:3px solid #875a7b;padding:10px 14px;margin:12px 0;">
+                <b t-out="step.name"/>
+                <div style="margin-top:6px;color:#3e4c59;" t-if="step.description" t-out="step.description"/>
+            </div>
+            <p style="color:#616e7c;font-size:12px;">
+                Onboarding progress: <b t-out="int(onboarding.progress)"/>%
+                (<t t-out="onboarding.done_count"/> of <t t-out="onboarding.step_count"/> steps).
+            </p>
+        </div>
+    </template>
+
+    <template id="finished_body" name="Nabd onboarding finished">
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#1f2933;">
+            <p t-if="not for_hr">
+                <b>Congratulations!</b> You completed every step of your onboarding plan
+                <b t-out="onboarding.plan_id.name"/>.
+            </p>
+            <p t-if="for_hr">
+                <b t-out="employee.name"/> completed the onboarding plan
+                <b t-out="onboarding.plan_id.name"/> (started on
+                <t t-out="onboarding.start_date.strftime('%d %b %Y')"/>).
+            </p>
+            <p style="color:#616e7c;font-size:12px;">
+                <t t-out="onboarding.done_count"/> of <t t-out="onboarding.step_count"/> steps confirmed.
+            </p>
+        </div>
+    </template>
+
+</odoo>

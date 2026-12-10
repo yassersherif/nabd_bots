@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.nabd.invoice</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="21"/>
+        <field name="inherit_id" ref="nabd_bot.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='nabd_bots']" position="inside">
+                <block title="Invoice collections">
+                    <setting help="Post the overdue invoices in Discuss every day" id="nabd_invoice_enabled_setting">
+                        <field name="nabd_invoice_enabled"/>
+                    </setting>
+                    <setting help="Which invoices are reported, and when" id="nabd_invoice_rules_setting">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="nabd_invoice_days" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_invoice_days" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_invoice_gap" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_invoice_gap" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_invoice_hour" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_invoice_hour" class="oe_inline" widget="float_time"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Who receives the digest and who gets the escalations" id="nabd_invoice_people_setting">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="nabd_invoice_recipient_id" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_invoice_recipient_id" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_invoice_manager_id" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_invoice_manager_id" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Run the bot immediately, without waiting for the schedule" id="nabd_invoice_run_setting">
+                        <button name="action_nabd_run_invoice_now" type="object" string="Run the bot now"
+                                class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

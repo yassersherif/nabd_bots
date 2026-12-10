@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="plan_default" model="nabd.onboarding.plan">
+            <field name="name">First week - standard plan</field>
+            <field name="description">The usual first week for a new employee.</field>
+            <field name="line_ids" eval="[
+                (0, 0, {'day': 1, 'sequence': 10, 'name': 'Sign the contract and the internal rules',
+                        'description': 'HR sends the documents, you sign them and send them back.'}),
+                (0, 0, {'day': 1, 'sequence': 20, 'name': 'Collect your badge and your equipment',
+                        'description': 'Ask the reception for your badge, then the IT desk for the laptop.'}),
+                (0, 0, {'day': 1, 'sequence': 30, 'name': 'Meet your manager',
+                        'description': 'A 30 minute meeting to review your first month objectives.'}),
+                (0, 0, {'day': 2, 'sequence': 10, 'name': 'Create your Odoo user and change the password',
+                        'description': 'Log in, set a personal password and a two-factor code.'}),
+                (0, 0, {'day': 2, 'sequence': 20, 'name': 'Read the security policy',
+                        'description': 'It takes 10 minutes and it is mandatory for every employee.'}),
+                (0, 0, {'day': 3, 'sequence': 10, 'name': 'Install the messaging and e-mail apps on your phone',
+                        'description': 'So you can answer your team during the first weeks.'}),
+            ]"/>
+        </record>
+
+        <record id="bot_onboarding" model="nabd.bot">
+            <field name="name">Onboarding</field>
+            <field name="code">onboarding</field>
+            <field name="sequence">40</field>
+            <field name="schedule_type">interval</field>
+            <field name="interval_minutes">15</field>
+            <field name="description">Delivers the onboarding steps of the day in Discuss and reminds the employee of the steps that are not confirmed.</field>
+        </record>
+    </data>
+</odoo>

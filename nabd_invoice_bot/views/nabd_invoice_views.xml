@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_nabd_invoice_log_list" model="ir.ui.view">
+        <field name="name">nabd.invoice.log.list</field>
+        <field name="model">nabd.invoice.log</field>
+        <field name="arch" type="xml">
+            <list string="Invoice bot log" create="false">
+                <field name="date"/>
+                <field name="invoice_id"/>
+                <field name="partner_id"/>
+                <field name="action" widget="badge"
+                       decoration-success="action == 'reminder'"
+                       decoration-danger="action == 'escalation'"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="note" optional="show"/>
+                <field name="mail_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_nabd_invoice_log_search" model="ir.ui.view">
+        <field name="name">nabd.invoice.log.search</field>
+        <field name="model">nabd.invoice.log</field>
+        <field name="arch" type="xml">
+            <search string="Invoice bot log">
+                <field name="invoice_id"/>
+                <field name="partner_id"/>
+                <filter name="filter_reminder" string="Reminders" domain="[('action', '=', 'reminder')]"/>
+                <filter name="filter_escalation" string="Escalations" domain="[('action', '=', 'escalation')]"/>
+                <separator/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <group>
+                    <filter name="group_action" string="Action" context="{'group_by': 'action'}"/>
+                    <filter name="group_user" string="Done By" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_nabd_invoice_log" model="ir.actions.act_window">
+        <field name="name">Invoice bot log</field>
+        <field name="res_model">nabd.invoice.log</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_nabd_invoice_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing logged yet</p>
+            <p>Every digest, reminder and escalation of the invoice bot is written here.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_nabd_invoice_log" name="Invoice bot log" parent="nabd_bot.menu_nabd_root"
+              action="action_nabd_invoice_log" sequence="40"/>
+
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="bot_lead" model="nabd.bot">
+            <field name="name">Lead follow-up</field>
+            <field name="code">lead</field>
+            <field name="sequence">20</field>
+            <field name="schedule_type">interval</field>
+            <field name="interval_minutes">240</field>
+            <field name="description">Reminds every salesperson in Discuss when one of their opportunities has been quiet for several days, with a suggested follow-up text.</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.nabd.approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="nabd_bot.res_config_settings_view_form"/>
+        <field name="priority" eval="23"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='nabd_bots']" position="inside">
+                <block title="Approvals">
+                    <setting help="Approve a change from a Discuss message" id="nabd_approval_enabled_setting">
+                        <field name="nabd_approval_enabled"/>
+                    </setting>
+                    <setting help="Who approves by default, and how often the bot reminds" id="nabd_approval_rules_setting">
+                        <div class="content-group">
+                            <div class="row">
+                                <label for="nabd_approval_default_approver_id" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_approval_default_approver_id" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_approval_reminder_hours" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_approval_reminder_hours" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="nabd_approval_max_reminders" class="col-lg-4 o_light_label"/>
+                                <field name="nabd_approval_max_reminders" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting help="Run the bot immediately" id="nabd_approval_run_setting">
+                        <button name="action_nabd_run_approval_now" type="object" string="Run the bot now"
+                                class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

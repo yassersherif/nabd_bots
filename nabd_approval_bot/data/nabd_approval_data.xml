@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_nabd_approval" model="ir.sequence">
+            <field name="name">Nabd approval request</field>
+            <field name="code">nabd.approval.request</field>
+            <field name="prefix">APR/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="bot_approval" model="nabd.bot">
+            <field name="name">Approvals</field>
+            <field name="code">approval</field>
+            <field name="sequence">30</field>
+            <field name="schedule_type">interval</field>
+            <field name="interval_minutes">120</field>
+            <field name="description">Reminds the approvers of the requests that are still waiting, and answers the requester once a decision is taken.</field>
+        </record>
+    </data>
+</odoo>
